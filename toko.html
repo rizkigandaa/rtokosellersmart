@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TokoKu Official | Etalase</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f6fb;--sf:#fff;--tx:#0f1b33;--mu:#5c6b86;--bd:#dde4f0;--pr:#0b2a5b;--pr2:#16407f;--ac:#0fa89a;--rd:#d64545}
+:root[data-theme="dark"]{--bg:#0a1428;--sf:#112043;--tx:#e8eefb;--mu:#93a3c4;--bd:#223360;--pr:#0a1a3c;--pr2:#1d4a94;--ac:#2dd4bf;--rd:#ff7a7a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1428;--sf:#112043;--tx:#e8eefb;--mu:#93a3c4;--bd:#223360;--pr:#0a1a3c;--pr2:#1d4a94;--ac:#2dd4bf;--rd:#ff7a7a}}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+a{color:var(--ac)}
+header{background:var(--pr);color:#fff;display:flex;gap:12px;align-items:center;padding:10px 20px;position:sticky;top:0;z-index:5}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;white-space:nowrap}
+.logo i{width:30px;height:30px;border-radius:10px 10px 10px 2px;background:var(--ac);display:grid;place-items:center;color:var(--pr);font-style:normal}
+header input{flex:1;max-width:520px;border:0;border-radius:8px;padding:9px 12px;background:#fff;color:#0f1b33}
+.btn{background:var(--ac);color:#04201d;border:0;border-radius:8px;padding:9px 14px;font-weight:700}
+.btn.sec{background:transparent;border:1px solid var(--bd);color:var(--tx)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.cb{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:8px;padding:8px 12px}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.shop{background:linear-gradient(120deg,var(--pr),var(--pr2));color:#fff;border-radius:14px;padding:18px;margin-bottom:14px}
+.shop h1{margin:0 0 4px;font-size:22px}.shop p{margin:0;opacity:.85}
+.fl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.chip{border:1px solid var(--bd);background:var(--sf);border-radius:20px;padding:5px 12px}
+.chip.on{background:var(--ac);color:#04201d;border-color:var(--ac);font-weight:700}
+select,input.f{background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;width:100%}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.pc{background:var(--sf);border:1px solid var(--bd);border-radius:12px;overflow:hidden;text-align:left;padding:0;display:block;width:100%}
+.im{aspect-ratio:1;display:grid;place-items:center;color:rgba(255,255,255,.9);font-size:38px;font-weight:800}
+.pb{padding:10px}.pb b{display:block;line-height:1.3}
+.pr{font-weight:800;color:var(--pr2);margin-top:4px}
+:root[data-theme="dark"] .pr{color:var(--ac)}
+.mu{color:var(--mu);font-size:12px}
+.bg{display:inline-block;border-radius:20px;padding:1px 8px;font-size:11px;font-weight:700;background:rgba(214,69,69,.14);color:var(--rd)}
+.ov{position:fixed;inset:0;background:rgba(5,12,30,.6);display:grid;place-items:center;z-index:20;padding:16px}
+.md{background:var(--sf);border-radius:14px;padding:18px;width:100%;max-width:520px;max-height:90vh;overflow:auto}
+.md h3{margin:0 0 8px}
+label{display:block;font-weight:700;font-size:12px;margin:10px 0 4px;color:var(--mu)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ln{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}
+.ln .im{width:48px;font-size:16px;border-radius:8px;flex:none}
+.ln>div:nth-child(2){flex:1}
+.q button{width:28px;height:28px;border:1px solid var(--bd);background:var(--bg);border-radius:6px}
+.err{color:var(--rd);font-size:12px;min-height:16px}
+.tt{display:flex;justify-content:space-between;padding:4px 0}
+#toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:30}
+#toast div{background:var(--pr);color:#fff;border-left:4px solid var(--ac);padding:10px 14px;border-radius:8px;margin-top:6px}
+footer{text-align:center;color:var(--mu);padding:20px;font-size:12px}
+</style>
+</head>
+<body>
+<header><div class="logo"><i>T</i>TokoKu</div><input id="q" placeholder="Cari produk di TokoKu Official" aria-label="Cari produk"><button class="cb" data-a="track">Lacak</button><button class="cb" data-a="cart" id="cc">Keranjang (0)</button></header>
+<main><div class="shop"><h1>TokoKu Official</h1><p>Sleman, Yogyakarta · Rating 4,8 · Gratis ongkir min. belanja Rp150.000</p></div>
+<div class="fl" id="cats"></div><div class="grid" id="g"></div></main>
+<footer>© TokoKu · <a href="index.html">Masuk sebagai penjual</a></footer>
+<div id="toast"></div>
+<script>
+var $=function(s){return document.querySelector(s)};
+var rp=function(n){return 'Rp'+Number(n).toLocaleString('id-ID')};
+function st(k,v){try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}}
+function toast(t){var d=document.createElement('div');d.textContent=t;$('#toast').appendChild(d);setTimeout(function(){d.remove()},2600)}
+if(st('tk_theme'))document.documentElement.dataset.theme=st('tk_theme');
+var SEED=[['Kaos Polos Premium','Pakaian',94500,120,'Aktif',92],['Tas Ransel Urban','Tas',329000,34,'Aktif',85],['Sepatu Lari Ringan','Sepatu',459000,0,'Habis',78],['Botol Minum 750ml','Rumah Tangga',49000,210,'Aktif',88],['Jaket Windbreaker','Pakaian',275000,18,'Aktif',70],['Topi Baseball','Aksesori',59000,0,'Habis',64],['Dompet Kulit','Aksesori',199000,45,'Diblokir',55],['Kaos Kaki Sport','Pakaian',25000,300,'Nonaktif',72]];
+var C={};try{C=JSON.parse(st('tk_cart')||'{}')}catch(e){}
+var S={q:'',cat:'Semua'},KUR={'JNE Reguler':12000,'J&T Express':13000,'SiCepat':11000};
+function prd(){try{var p=JSON.parse(st('tk_prd')||'null');if(p)return p}catch(e){}return SEED}
+function inbox(){try{return JSON.parse(st('tk_inbox')||'[]')}catch(e){return[]}}
+function avail(p){var r=0;inbox().forEach(function(o){o.items.forEach(function(i){if(i.n===p[0])r+=i.q})});return Math.max(0,p[3]-r)}
+function live(){return prd().filter(function(p){return p[4]==='Aktif'||(p[4]==='Habis')})}
+function find(n){return prd().filter(function(p){return p[0]===n&&(p[4]==='Aktif'||p[4]==='Habis')})[0]}
+function tile(p){var n=0,i;for(i=0;i<p[0].length;i++)n=(n*31+p[0].charCodeAt(i))>>>0;var a=200+n%40;return '<div class="im" style="background:linear-gradient(135deg,hsl('+a+',60%,28%),hsl('+(a+40)+',70%,40%))">'+p[0].split(' ').slice(0,2).map(function(w){return w.replace(/[^A-Za-z0-9]/g,'').charAt(0)}).join('')+'</div>'}
+function saveC(){st('tk_cart',JSON.stringify(C))}
+function lines(){return Object.keys(C).map(function(n){var p=find(n);if(!p)return null;var q=Math.min(C[n],avail(p));return q>0?{p:p,q:q}:null}).filter(Boolean)}
+function sub(){return lines().reduce(function(s,l){return s+l.p[2]*l.q},0)}
+function render(){var cats=['Semua'];live().forEach(function(p){if(cats.indexOf(p[1])<0)cats.push(p[1])});
+$('#cats').innerHTML=cats.map(function(c){return '<button class="chip'+(c===S.cat?' on':'')+'" data-a="cat" data-v="'+c+'">'+c+'</button>'}).join('');
+var L=live().filter(function(p){return(S.cat==='Semua'||p[1]===S.cat)&&p[0].toLowerCase().indexOf(S.q)>-1});
+$('#g').innerHTML=L.length?L.map(function(p){var a=avail(p);return '<button class="pc" data-a="open" data-v="'+p[0]+'">'+tile(p)+'<div class="pb"><b>'+p[0]+'</b><div class="pr">'+rp(p[2])+'</div><div class="mu">'+(a>0?'Stok '+a:'<span class="bg">Stok habis</span>')+'</div></div></button>'}).join(''):'<p class="mu">Produk tidak ditemukan. Coba kata kunci lain.</p>';
+var n=lines().reduce(function(s,l){return s+l.q},0);$('#cc').textContent='Keranjang ('+n+')'}
+function modal(html){var o=document.createElement('div');o.className='ov';o.innerHTML='<div class="md">'+html+'</div>';o.onclick=function(e){if(e.target===o||e.target.dataset.a==='x')o.remove()};document.body.appendChild(o);return o}
+function closeAll(){document.querySelectorAll('.ov').forEach(function(o){o.remove()})}
+function add(n,q){var p=find(n),a=p?avail(p):0;if(!a){toast('Stok habis');return false}C[n]=Math.min(a,(C[n]||0)+q);saveC();render();return true}
+function detail(n){var p=find(n),a=avail(p);modal(tile(p)+'<h3 style="margin-top:12px">'+p[0]+'</h3><div class="pr" style="font-size:20px">'+rp(p[2])+'</div><p class="mu">Kategori '+p[1]+' · Dikirim dari Sleman · '+(a>0?'Stok '+a:'Stok habis')+'</p><p>Produk berkualitas dari TokoKu Official. Dikemas rapi dan dikirim maksimal 2 hari kerja.</p>'+(a>0?'<label>Jumlah</label><input class="f" id="dq" type="number" min="1" max="'+a+'" value="1">':'')+'<div class="row" style="margin-top:12px"><button class="btn" data-a="add" data-v="'+n+'"'+(a?'':' disabled')+'>Tambah ke keranjang</button><button class="btn sec" data-a="buy" data-v="'+n+'"'+(a?'':' disabled')+'>Beli sekarang</button><button class="btn sec" data-a="x">Tutup</button></div>')}
+function qty(){var e=$('#dq'),v=e?Math.floor(+e.value):1;return v>0?v:1}
+function cart(){closeAll();var L=lines();modal('<h3>Keranjang</h3>'+(L.length?L.map(function(l){return '<div class="ln">'+tile(l.p)+'<div><b>'+l.p[0]+'</b><div class="mu">'+rp(l.p[2])+'</div></div><div class="q"><button data-a="dec" data-v="'+l.p[0]+'" aria-label="Kurangi">-</button> '+l.q+' <button data-a="inc" data-v="'+l.p[0]+'" aria-label="Tambah">+</button></div></div>'}).join('')+'<div class="tt" style="font-weight:800"><span>Subtotal</span><span>'+rp(sub())+'</span></div><div class="row" style="margin-top:10px"><button class="btn" data-a="co">Checkout</button><button class="btn sec" data-a="x">Lanjut belanja</button></div>':'<p class="mu">Keranjang masih kosong. Pilih produk dulu.</p><button class="btn sec" data-a="x">Tutup</button>'))}
+function ship(sb,k){return sb>=150000?0:KUR[k]}
+function checkout(){closeAll();if(!lines().length){toast('Keranjang kosong');return}
+var m=modal('<h3>Checkout</h3><label>Nama penerima</label><input class="f" id="cn"><label>Nomor HP</label><input class="f" id="ch" placeholder="08xxxxxxxxxx"><label>Alamat lengkap</label><input class="f" id="ca"><label>Kota</label><input class="f" id="cy"><label>Kurir</label><select id="ck">'+Object.keys(KUR).map(function(k){return '<option>'+k+'</option>'}).join('')+'</select><label>Pembayaran</label><select id="cp"><option>Transfer bank</option><option>E-wallet</option><option>Bayar di tempat (COD)</option></select><div id="sm" style="margin-top:12px"></div><div class="err" id="ce"></div><div class="row"><button class="btn" id="pay">Bayar sekarang</button><button class="btn sec" data-a="x">Batal</button></div>');
+var up=function(){var k=m.querySelector('#ck').value,o=ship(sub(),k);m.querySelector('#sm').innerHTML='<div class="tt"><span>Subtotal</span><span>'+rp(sub())+'</span></div><div class="tt"><span>Ongkir</span><span>'+(o?rp(o):'Gratis')+'</span></div><div class="tt" style="font-weight:800"><span>Total</span><span>'+rp(sub()+o)+'</span></div>'};up();m.querySelector('#ck').onchange=up;
+m.querySelector('#pay').onclick=function(){var g=function(i){return m.querySelector('#'+i).value.trim()},er=m.querySelector('#ce');
+if(g('cn').length<3)er.textContent='Nama minimal 3 huruf.';else if(!/^(\+62|0)8\d{7,11}$/.test(g('ch')))er.textContent='Nomor HP tidak valid.';else if(g('ca').length<10)er.textContent='Alamat minimal 10 karakter.';else if(g('cy').length<3)er.textContent='Isi kota tujuan.';
+else{var L=lines(),bad=L.filter(function(l){return C[l.p[0]]>l.q});if(bad.length){er.textContent='Stok '+bad[0].p[0]+' tinggal '+bad[0].q+'. Kurangi jumlahnya.';C[bad[0].p[0]]=bad[0].q;saveC();return}
+var k=g('ck'),o=ship(sub(),k),no='TK-'+String(Date.now()).slice(-6),tot=sub()+o,ib=inbox();
+ib.push({no:no,name:g('cn').replace(/[<>&"]/g,''),city:g('cy').replace(/[<>&"]/g,''),kurir:k,total:tot,items:L.map(function(l){return{n:l.p[0],q:l.q}})});
+if(!st('tk_inbox',JSON.stringify(ib))&&st('tk_inbox')!==JSON.stringify(ib)){er.textContent='Browser menolak penyimpanan. Aktifkan penyimpanan lokal lalu coba lagi.';return}
+C={};saveC();render();closeAll();modal('<h3>Pesanan berhasil dibuat</h3><p>Nomor pesanan <b>'+no+'</b><br>Total '+rp(tot)+' ('+g('cp')+')</p><p class="mu">Simpan nomor ini untuk melacak pesanan. Penjual akan memprosesnya segera.</p><button class="btn" data-a="x">Selesai</button>')}}}
+function track(){closeAll();var m=modal('<h3>Lacak pesanan</h3><input class="f" id="tn" placeholder="Contoh: TK-123456"><div id="tr" style="margin:10px 0"></div><div class="row"><button class="btn" id="tg">Cari</button><button class="btn sec" data-a="x">Tutup</button></div>');
+m.querySelector('#tg').onclick=function(){var no=m.querySelector('#tn').value.trim().toUpperCase(),r=m.querySelector('#tr'),o=null;try{(JSON.parse(st('tk_ord')||'[]')).forEach(function(x){if(x[0]===no)o=x})}catch(e){}
+var M={'Perlu Dikirim':'Dikemas penjual','Dikirim':'Dalam pengiriman','Selesai':'Selesai','Batal':'Dibatalkan','Belum Bayar':'Menunggu pembayaran','Pengembalian':'Pengembalian diproses'};
+if(o)r.innerHTML='Status: <b>'+(M[o[4]]||o[4])+'</b><br><span class="mu">Kurir '+o[5]+'</span>';else if(inbox().some(function(x){return x.no===no}))r.innerHTML='Status: <b>Menunggu diterima penjual</b>';else r.innerHTML='<span class="err">Nomor pesanan tidak ditemukan di perangkat ini.</span>'}}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a,v=b.dataset.v;
+if(a==='cat'){S.cat=v;render()}else if(a==='open')detail(v)
+else if(a==='add'){if(add(v,qty())){closeAll();toast('Ditambahkan ke keranjang')}}
+else if(a==='buy'){if(add(v,qty()))checkout()}
+else if(a==='cart')cart()
+else if(a==='inc'){add(v,1);cart()}
+else if(a==='dec'){C[v]=(C[v]||1)-1;if(C[v]<=0)delete C[v];saveC();render();cart()}
+else if(a==='co')checkout()
+else if(a==='track')track()});
+$('#q').oninput=function(e){S.q=e.target.value.toLowerCase();render()};
+window.addEventListener('storage',function(){render()});
+render();
+</script>
+</body>
+</html>

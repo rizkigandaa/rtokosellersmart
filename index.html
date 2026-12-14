@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TokoKu Seller Hub</title>
+<meta name="claude:search" content="Dasbor Seller Center untuk penjual marketplace berbahasa Indonesia. Penjual mengelola pesanan, produk, chat, promosi, keuangan, analitik, performa, dan pengaturan toko dengan data contoh. Tampilan biru tua dengan aksen hijau toska, mode gelap dan terang. Mirip dashboard penjual e-commerce.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f3f6fb;--sf:#fff;--tx:#0f1b33;--mu:#5c6b86;--bd:#dde4f0;--pr:#0b2a5b;--pr2:#16407f;--ac:#0fa89a;--acs:#d9f5f1;--rd:#d64545;--am:#c98a0b;--ink:#fff}
+:root[data-theme="dark"]{--bg:#0a1428;--sf:#112043;--tx:#e8eefb;--mu:#93a3c4;--bd:#223360;--pr:#0a1a3c;--pr2:#1d4a94;--ac:#2dd4bf;--acs:#0f3a42;--rd:#ff7a7a;--am:#f0b84a;--ink:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1428;--sf:#112043;--tx:#e8eefb;--mu:#93a3c4;--bd:#223360;--pr:#0a1a3c;--pr2:#1d4a94;--ac:#2dd4bf;--acs:#0f3a42;--rd:#ff7a7a;--am:#f0b84a}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.btn{background:var(--ac);color:#04201d;border:0;border-radius:8px;padding:8px 14px;font-weight:700}
+.btn.sec{background:transparent;border:1px solid var(--bd);color:var(--tx)}
+.btn.sm{padding:4px 10px;font-size:12px}
+.btn.dg{background:var(--rd);color:#fff}
+input,select,textarea{background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;width:100%}
+label{display:block;font-weight:700;font-size:12px;margin:10px 0 4px;color:var(--mu)}
+.err{color:var(--rd);font-size:12px;min-height:16px}
+#login{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+.lhero{background:linear-gradient(160deg,var(--pr),var(--pr2));color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.lhero h1{font-size:36px;line-height:1.15;margin:0;max-width:14ch}
+.lhero p{max-width:40ch;opacity:.85;margin:0}
+.lform{display:flex;align-items:center;justify-content:center;padding:24px}
+.lform .box{width:100%;max-width:380px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.logo i{width:32px;height:32px;border-radius:10px 10px 10px 2px;background:var(--ac);display:grid;place-items:center;color:var(--pr);font-style:normal;font-weight:800}
+#app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+#app.col{grid-template-columns:68px 1fr}
+aside{background:var(--pr);color:#fff;padding:14px 10px;position:sticky;top:0;height:100vh;overflow:auto}
+aside .logo{padding:6px;margin-bottom:14px}
+#app.col aside .lt,#app.col aside .nt{display:none}
+aside a{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:8px;color:#cfdcf5;text-decoration:none;font-weight:500;margin-bottom:2px}
+aside a:hover{background:rgba(255,255,255,.08)}
+aside a.on{background:var(--ac);color:#04201d;font-weight:700}
+aside a b{width:22px;text-align:center;font-weight:400}
+header{display:flex;align-items:center;gap:10px;padding:10px 20px;background:var(--sf);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5}
+header .sp{flex:1}
+.ic{background:transparent;border:1px solid var(--bd);border-radius:8px;padding:6px 10px;position:relative}
+.dot{position:absolute;top:-4px;right:-4px;background:var(--rd);color:#fff;border-radius:9px;font-size:10px;padding:0 5px}
+.menu{position:absolute;right:20px;top:54px;background:var(--sf);border:1px solid var(--bd);border-radius:10px;min-width:210px;padding:6px;z-index:9;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.menu button{display:block;width:100%;text-align:left;background:none;border:0;padding:8px 10px;border-radius:6px}
+.menu button:hover{background:var(--bg)}
+main{padding:20px;max-width:1200px;width:100%}
+.bc{color:var(--mu);font-size:12px;margin-bottom:4px}
+h2{margin:0 0 14px;font-size:22px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:14px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:14px}
+.grid .card{margin:0}
+.big{font-size:26px;font-weight:800;color:var(--pr2)}
+:root[data-theme="dark"] .big{color:var(--ac)}
+.mu{color:var(--mu);font-size:12px}
+.two{display:grid;gap:14px;grid-template-columns:2fr 1fr}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--bd);margin-bottom:12px}
+.tabs button{background:none;border:0;padding:8px 12px;white-space:nowrap;color:var(--mu);border-bottom:3px solid transparent;font-weight:700}
+.tabs button.on{color:var(--tx);border-color:var(--ac)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--bd);vertical-align:middle}
+th{font-size:12px;color:var(--mu)}
+.bg{display:inline-block;border-radius:20px;padding:2px 9px;font-size:11px;font-weight:700;background:var(--acs);color:var(--ac)}
+.bg.w{background:rgba(201,138,11,.15);color:var(--am)}
+.bg.r{background:rgba(214,69,69,.14);color:var(--rd)}
+.bg.g{background:var(--bg);color:var(--mu)}
+.bar{height:8px;background:var(--bg);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.row input,.row select{width:auto;flex:1;min-width:140px}
+.sw{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}
+.ov{position:fixed;inset:0;background:rgba(5,12,30,.6);display:grid;place-items:center;z-index:20;padding:16px}
+.md{background:var(--sf);border-radius:14px;padding:18px;width:100%;max-width:520px;max-height:90vh;overflow:auto}
+.md h3{margin:0 0 8px}
+#toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;z-index:30}
+#toast div{background:var(--pr);color:#fff;border-left:4px solid var(--ac);padding:10px 14px;border-radius:8px}
+.chat{display:grid;grid-template-columns:240px 1fr;gap:0;min-height:380px}
+.chat .ls{border-right:1px solid var(--bd)}
+.chat .ls button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--bd);padding:10px}
+.chat .ls button.on{background:var(--acs)}
+.msgs{display:flex;flex-direction:column;gap:6px;padding:10px;flex:1;min-height:300px}
+.m{max-width:75%;padding:8px 12px;border-radius:12px;background:var(--bg)}
+.m.me{align-self:flex-end;background:var(--ac);color:#04201d}
+@media(max-width:800px){
+#login{grid-template-columns:1fr}.lhero{padding:28px}.lhero h1{font-size:26px}
+#app,#app.col{grid-template-columns:1fr}
+aside{position:fixed;left:0;top:0;bottom:0;width:240px;z-index:15;transform:translateX(-100%);transition:transform .2s}
+#app.open aside{transform:none}
+#app.col aside .lt,#app.col aside .nt{display:inline}
+.two,.chat{grid-template-columns:1fr}.chat .ls{border-right:0;border-bottom:1px solid var(--bd)}
+main{padding:14px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="root"></div><div id="toast" aria-live="polite"></div>
+<script>
+var $=function(s){return document.querySelector(s)};
+var rp=function(n){return 'Rp'+Number(n).toLocaleString('id-ID')};
+function st(k,v){try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}}
+function toast(t){var d=document.createElement('div');d.textContent=t;$('#toast').appendChild(d);setTimeout(function(){d.remove()},2600)}
+if(st('tk_theme')){document.documentElement.dataset.theme=st('tk_theme')}
+/* ===== DATA SEED ===== */
+var ORD=[
+['TK-24001','Rina Wulandari','Kaos Polos Premium (M, Hitam) x2',189000,'Perlu Dikirim','JNE Reguler','Sleman'],
+['TK-24002','Budi Santoso','Tas Ransel Urban x1',329000,'Belum Bayar','-','Bandung'],
+['TK-24003','Siti Aminah','Sepatu Lari Ringan (42) x1',459000,'Dikirim','J&T Express','Surabaya'],
+['TK-24004','Agus Pratama','Botol Minum 750ml x3',147000,'Selesai','SiCepat','Jakarta'],
+['TK-24005','Dewi Lestari','Jaket Windbreaker (L) x1',275000,'Perlu Dikirim','Anteraja','Yogyakarta'],
+['TK-24006','Hendra Kurnia','Topi Baseball x2',118000,'Batal','-','Medan'],
+['TK-24007','Maya Sari','Kaos Polos Premium (S, Putih) x1',94500,'Pengembalian','JNE Reguler','Semarang'],
+['TK-24008','Fajar Nugroho','Dompet Kulit x1',199000,'Selesai','J&T Express','Malang']];
+var PRD=[
+['Kaos Polos Premium','Pakaian',94500,120,'Aktif',92],['Tas Ransel Urban','Tas',329000,34,'Aktif',85],
+['Sepatu Lari Ringan','Sepatu',459000,0,'Habis',78],['Botol Minum 750ml','Rumah Tangga',49000,210,'Aktif',88],
+['Jaket Windbreaker','Pakaian',275000,18,'Aktif',70],['Topi Baseball','Aksesori',59000,0,'Habis',64],
+['Dompet Kulit','Aksesori',199000,45,'Diblokir',55],['Kaos Kaki Sport','Pakaian',25000,300,'Nonaktif',72]];
+var CHT={'Rina Wulandari':['Kak, bahan kaosnya adem tidak?','Adem kak, katun combed 30s.'],'Budi Santoso':['Ransel ini muat laptop 15 inci?'],'Dewi Lestari':['Kapan jaket saya dikirim?']};
+var NOTIF=['Pesanan baru TK-24005 menunggu dikirim','Voucher "HEMAT10" hampir habis kuota','Kampanye Tanggal Kembar 12.12 dibuka pendaftarannya'];
+try{var _p=JSON.parse(st('tk_prd')||'null'),_o=JSON.parse(st('tk_ord')||'null');if(_p)PRD=_p;if(_o)ORD=_o}catch(e){}
+function sync(){try{var ib=JSON.parse(st('tk_inbox')||'[]');if(ib.length){ib.forEach(function(o){ORD.unshift([o.no,o.name,o.items.map(function(i){return i.n+' x'+i.q}).join(', '),o.total,'Perlu Dikirim',o.kurir,o.city]);o.items.forEach(function(i){PRD.forEach(function(p){if(p[0]===i.n){p[3]=Math.max(0,p[3]-i.q);if(p[3]===0&&p[4]==='Aktif')p[4]='Habis'}})})});st('tk_inbox',null)}}catch(e){}st('tk_prd',JSON.stringify(PRD));st('tk_ord',JSON.stringify(ORD))}
+var S={tab:{},chat:'Rina Wulandari',range:7,theme:st('tk_theme')||'light',acc:{libur:false,otp2:false}};
+var PAGES=[['beranda','Beranda','⌂'],['pesanan','Pesanan','☰'],['produk','Produk','▣'],['chat','Chat & Ulasan','✉'],['promosi','Promosi','★'],['keuangan','Keuangan','Rp'],['analitik','Analitik','▤'],['performa','Performa Toko','◎'],['pengaturan','Pengaturan','⚙']];
+var ACL={'Pemilik':null,'Admin':['beranda','pesanan','produk','chat','promosi','analitik','performa','pengaturan'],'Staf gudang':['beranda','pesanan','produk'],'Staf CS':['beranda','chat']};S.role='Pemilik';
+function can(p){var a=ACL[S.role];return !a||a.indexOf(p)>-1}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+/* ===== HELPERS ===== */
+function tabs(key,list){var cur=S.tab[key]||list[0];return '<div class="tabs">'+list.map(function(t){return '<button class="'+(t===cur?'on':'')+'" data-tab="'+key+'|'+t+'">'+t+'</button>'}).join('')+'</div>'}
+function badge(s){var c={'Selesai':'','Dikirim':'','Perlu Dikirim':'w','Belum Bayar':'g','Batal':'r','Pengembalian':'r','Aktif':'','Habis':'w','Diblokir':'r','Nonaktif':'g'}[s]||'g';return '<span class="bg '+c+'">'+s+'</span>'}
+function chart(vals,labels){var mx=Math.max.apply(null,vals),w=100/vals.length;return '<svg viewBox="0 0 300 120" style="width:100%;height:160px" role="img" aria-label="Grafik penjualan">'+vals.map(function(v,i){var h=v/mx*90;return '<rect x="'+(i*300/vals.length+2)+'" y="'+(100-h)+'" width="'+(300/vals.length-4)+'" height="'+h+'" rx="3" fill="var(--ac)" opacity="'+(.45+.55*v/mx)+'"/>'+(vals.length<=8?'<text x="'+(i*300/vals.length+150/vals.length)+'" y="114" font-size="8" text-anchor="middle" fill="var(--mu)">'+labels[i]+'</text>':'')}).join('')+'</svg>'}
+function series(n){var a=[];for(var i=0;i<n;i++)a.push(Math.round(900+Math.abs(Math.sin(i*1.7))*1200+i*18)*1000/10);return a}
+function modal(html){var o=document.createElement('div');o.className='ov';o.innerHTML='<div class="md" role="dialog">'+html+'</div>';o.addEventListener('click',function(e){if(e.target===o||e.target.dataset.close!==undefined)o.remove()});document.body.appendChild(o);return o}
+/* ===== PAGES ===== */
+var V={};
+V.beranda=function(){var d=series(S.range),lb=['Sen','Sel','Rab','Kam','Jum','Sab','Min'];
+return '<div class="grid">'+[['Pesanan baru',12],['Perlu dikirim',ORD.filter(function(o){return o[4]==='Perlu Dikirim'}).length+5],['Chat belum dibalas',2],['Penjualan hari ini',rp(2845000)],['Pengunjung',1384]].map(function(c){return '<div class="card"><div class="mu">'+c[0]+'</div><div class="big">'+c[1]+'</div></div>'}).join('')+'</div>'+
+'<div class="two"><div class="card"><div class="row"><b style="flex:1">Penjualan</b><button class="btn sm '+(S.range===7?'':'sec')+'" data-range="7">7 hari</button><button class="btn sm '+(S.range===30?'':'sec')+'" data-range="30">30 hari</button></div>'+chart(d,lb)+'</div>'+
+'<div><div class="card"><b>Yang perlu dikerjakan</b><div class="sw"><span>Kirim 7 pesanan</span><a href="#pesanan">Buka</a></div><div class="sw"><span>Balas 2 chat</span><a href="#chat">Buka</a></div><div class="sw"><span>Isi ulang stok 2 produk</span><a href="#produk">Buka</a></div></div>'+
+'<div class="card"><b>Pengumuman</b><p class="mu">Kampanye Tanggal Kembar 12.12 dibuka. Daftarkan produkmu sebelum 10 Desember.</p></div></div></div>'}
+V.pesanan=function(){var T=['Semua','Belum Bayar','Perlu Dikirim','Dikirim','Selesai','Batal','Pengembalian'],cur=S.tab.ord||'Semua',q=(S.q||'').toLowerCase();
+var L=ORD.filter(function(o){return(cur==='Semua'||o[4]===cur)&&(o[0]+o[1]+o[2]).toLowerCase().indexOf(q)>-1});
+return '<div class="card">'+tabs('ord',T)+'<div class="row"><input id="q" placeholder="Cari no. pesanan atau pembeli" value="'+(S.q||'')+'"><button class="btn sec" id="resi">Cetak resi massal</button></div><div class="tw"><table><tr><th>No. pesanan</th><th>Pembeli</th><th>Produk</th><th>Total</th><th>Status</th><th></th></tr>'+
+(L.length?L.map(function(o){var i=ORD.indexOf(o);return '<tr><td>'+o[0]+'</td><td>'+o[1]+'</td><td>'+o[2]+'</td><td>'+rp(o[3])+'</td><td>'+badge(o[4])+'</td><td><button class="btn sm sec" data-ord="'+i+'">Detail</button></td></tr>'}).join(''):'<tr><td colspan="6" class="mu">Belum ada pesanan di tab ini.</td></tr>')+'</table></div></div>'+
+'<div class="card"><b>Pengaturan kurir</b>'+['JNE Reguler','J&T Express','SiCepat','Anteraja'].map(function(k){return '<div class="sw"><span>'+k+'</span><input type="checkbox" checked style="width:auto"></div>'}).join('')+'<div class="sw"><span>Gratis ongkir (min. belanja Rp150.000)</span><input type="checkbox" checked style="width:auto"></div></div>'}
+V.produk=function(){var T=['Aktif','Habis','Diblokir','Nonaktif'],cur=S.tab.prd||'Aktif';
+return '<div class="card"><div class="row"><b style="flex:1">Daftar produk</b><button class="btn sec sm" id="bulk">Edit massal</button><button class="btn sec sm" id="expp">Ekspor CSV</button><button class="btn sec sm" id="impp">Impor CSV</button><button class="btn sm" id="addp">+ Tambah produk</button></div>'+tabs('prd',T)+'<div class="tw"><table><tr><th><input type="checkbox" id="ca" aria-label="Pilih semua" style="width:auto"></th><th>Produk</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Skor kualitas</th><th>Status</th></tr>'+
+PRD.filter(function(p){return p[4]===cur}).map(function(p){return '<tr><td><input type="checkbox" class="pk" aria-label="Pilih" data-i="'+PRD.indexOf(p)+'" style="width:auto"></td><td><b>'+p[0]+'</b></td><td>'+p[1]+'</td><td>'+rp(p[2])+'</td><td>'+p[3]+'</td><td style="min-width:110px"><div class="bar"><i style="width:'+p[5]+'%"></i></div><span class="mu">'+p[5]+'/100'+(p[5]<75?' · tambah foto & deskripsi':'')+'</span></td><td>'+badge(p[4])+'</td></tr>'}).join('')+'</table></div></div>'}
+V.chat=function(){var names=Object.keys(CHT),cur=S.chat,tb=S.tab.cr||'Chat';
+var body=tb==='Chat'?'<div class="chat"><div class="ls">'+names.map(function(n){return '<button class="'+(n===cur?'on':'')+'" data-chat="'+n+'"><b>'+n+'</b><div class="mu">'+CHT[n][CHT[n].length-1].slice(0,30)+'</div></button>'}).join('')+'</div><div style="display:flex;flex-direction:column"><div class="msgs" id="msgs">'+CHT[cur].map(function(m,i){return '<div class="m'+(m.me?' me':'')+'">'+(m.me?m.t:m)+'</div>'}).join('')+'</div><div class="row" style="padding:10px"><input id="cin" placeholder="Tulis balasan"><button class="btn" id="csend">Kirim</button></div></div></div><p class="mu" style="margin:10px 0 0">Balasan cepat: <a href="#" data-qr="Terima kasih, pesanan segera kami proses.">Terima kasih</a> · <a href="#" data-qr="Stok tersedia kak, silakan checkout.">Stok tersedia</a>. Jam chat: 08.00–21.00 WIB.</p>':
+'<div class="tw"><table><tr><th>Produk</th><th>Bintang</th><th>Ulasan</th><th></th></tr>'+[['Kaos Polos Premium',5,'Bahannya enak, cepat sampai.'],['Tas Ransel Urban',4,'Bagus, resletingnya agak seret.'],['Botol Minum 750ml',2,'Tutup bocor sedikit.']].map(function(r){return '<tr><td>'+r[0]+'</td><td>'+'★'.repeat(r[1])+'</td><td>'+r[2]+'</td><td><button class="btn sm sec" data-reply="1">Balas</button></td></tr>'}).join('')+'</table></div>';
+return '<div class="card">'+tabs('cr',['Chat','Ulasan'])+body+'</div>'}
+V.promosi=function(){var T=['Voucher','Diskon & Flash Sale','Bundle','Iklan','Kampanye'],cur=S.tab.pr||'Voucher',c;
+if(cur==='Voucher')c='<div class="row"><b style="flex:1">Voucher toko</b><button class="btn sm" id="addv">+ Buat voucher</button></div><div class="tw"><table><tr><th>Kode</th><th>Potongan</th><th>Kuota</th><th>Berlaku</th></tr><tr><td>HEMAT10</td><td>10%</td><td>12 sisa</td><td>s.d. 31 Des</td></tr><tr><td>ONGKIR15</td><td>Rp15.000</td><td>80 sisa</td><td>s.d. 15 Jan</td></tr><tr><td>PENGIKUT5</td><td>5% (pengikut)</td><td>200 sisa</td><td>s.d. 28 Feb</td></tr></table></div>';
+else if(cur==='Diskon & Flash Sale')c='<div class="sw"><span>Diskon toko: Akhir Tahun 15%</span>'+badge('Aktif')+'</div><div class="sw"><span>Flash sale: Jaket Windbreaker, 20.00 WIB</span>'+badge('Perlu Dikirim').replace('Perlu Dikirim','Terjadwal')+'</div>';
+else if(cur==='Bundle')c='<div class="sw"><span>Beli 2 kaos, hemat Rp20.000</span>'+badge('Aktif')+'</div><div class="sw"><span>Add-on: Botol + tas kain Rp9.000</span>'+badge('Aktif')+'</div>';
+else if(cur==='Iklan')c='<div class="grid"><div class="card"><div class="mu">Anggaran harian</div><div class="big">'+rp(50000)+'</div></div><div class="card"><div class="mu">Klik / pesanan</div><div class="big">412 / 38</div></div><div class="card"><div class="mu">ROAS</div><div class="big">6,4x</div></div></div><p class="mu">Kata kunci aktif: kaos polos, ransel laptop, botol minum.</p>';
+else c='<div class="sw"><span>Tanggal Kembar 12.12 · pendaftaran dibuka</span><button class="btn sm" data-toast="Produk terdaftar ke kampanye 12.12">Daftarkan produk</button></div><div class="sw"><span>Live streaming: Sabtu 19.00 WIB</span><button class="btn sm sec" data-toast="Jadwal live disimpan">Atur jadwal</button></div>';
+return '<div class="card">'+tabs('pr',T)+c+'</div>'}
+V.keuangan=function(){var cur=S.tab.fin||'Penghasilan';var c;
+if(cur==='Penghasilan')c='<div class="tw"><table><tr><th>Pesanan</th><th>Nilai</th><th>Status dana</th></tr>'+ORD.filter(function(o){return o[4]!=='Batal'}).map(function(o){return '<tr><td>'+o[0]+'</td><td>'+rp(o[3]*.9)+'</td><td>'+(o[4]==='Selesai'?badge('Selesai').replace('Selesai','Sudah cair'):'<span class="bg w">Belum cair</span>')+'</td></tr>'}).join('')+'</table></div><div class="row" style="margin-top:10px"><button class="btn sec" id="rxl">Unduh Excel (CSV)</button><button class="btn sec" id="rpdf">Cetak / simpan PDF</button></div>';
+else if(cur==='Tagihan')c='<div class="sw"><span>Biaya admin (4%)</span><b>'+rp(112400)+'</b></div><div class="sw"><span>Biaya layanan</span><b>'+rp(35000)+'</b></div><div class="sw"><span>Komisi (3%)</span><b>'+rp(84300)+'</b></div><div class="sw"><span>Potongan lain</span><b>'+rp(0)+'</b></div>';
+else c='<label>Rekening bank</label><input value="Bank Mandiri 1370012345678 a.n. TokoKu"><button class="btn" style="margin-top:10px" data-toast="Rekening disimpan">Simpan rekening</button>';
+return '<div class="grid"><div class="card"><div class="mu">Saldo penjual</div><div class="big">'+rp(S.saldo)+'</div><button class="btn sm" id="wd" style="margin-top:6px">Tarik dana</button></div><div class="card"><div class="mu">Belum cair</div><div class="big">'+rp(1120000)+'</div></div></div><div class="card">'+tabs('fin',['Penghasilan','Tagihan','Rekening'])+c+'</div>'}
+S.saldo=4250000;
+V.analitik=function(){var n=S.range;return '<div class="card"><div class="row"><b style="flex:1">Tren penjualan</b><select id="rg" style="width:auto"><option value="7"'+(n==7?' selected':'')+'>7 hari</option><option value="30"'+(n==30?' selected':'')+'>30 hari</option></select></div>'+chart(series(n),['Sen','Sel','Rab','Kam','Jum','Sab','Min'])+'</div><div class="grid"><div class="card"><div class="mu">Pesanan</div><div class="big">'+(n*9)+'</div></div><div class="card"><div class="mu">Pengunjung</div><div class="big">'+(n*190)+'</div></div><div class="card"><div class="mu">Konversi</div><div class="big">4,7%</div></div></div><div class="card"><b>Produk terlaris</b>'+[['Kaos Polos Premium',92],['Botol Minum 750ml',70],['Tas Ransel Urban',46]].map(function(p){return '<div class="sw"><span style="flex:1">'+p[0]+'</span><div class="bar" style="width:40%"><i style="width:'+p[1]+'%"></i></div></div>'}).join('')+'</div>'}
+V.performa=function(){return '<div class="grid">'+[['Rating toko','4,8 / 5'],['Pesanan terlambat','1,2%'],['Pembatalan','0,8%'],['Balas chat','94% < 5 menit'],['Poin penalti','0 / 10']].map(function(c){return '<div class="card"><div class="mu">'+c[0]+'</div><div class="big" style="font-size:20px">'+c[1]+'</div></div>'}).join('')+'</div><div class="card"><b>Status toko: Baik</b><p class="mu">Poin penalti muncul bila pesanan terlambat melebihi 5% atau pembatalan oleh penjual melebihi 3%. Poin 0–2 berarti toko aman.</p></div><div class="card"><b>Lencana</b><div class="sw"><span>Penjual Terpercaya</span>'+badge('Aktif').replace('Aktif','Diraih')+'</div><div class="sw"><span>Respons Kilat (balas chat ≥ 95%)</span><span class="mu">94%, kurang 1%</span></div></div>'}
+V.pengaturan=function(){var cur=S.tab.set||'Profil',c;
+if(cur==='Profil')c='<label>Nama toko</label><input value="TokoKu Official"><label>Deskripsi</label><textarea rows="3">Busana dan perlengkapan harian berkualitas dari Yogyakarta.</textarea><label>Alamat</label><input value="Jl. Kaliurang Km 5, Sleman"><label>Jam operasional</label><input value="08.00 - 21.00 WIB"><div class="sw"><span>Mode libur toko</span><input type="checkbox" id="libur" style="width:auto"'+(S.acc.libur?' checked':'')+'></div><button class="btn" data-toast="Profil toko disimpan">Simpan perubahan</button>';
+else if(cur==='Keamanan')c='<label>Kata sandi baru</label><input type="password" id="np" placeholder="Minimal 8 karakter"><div class="err" id="npe"></div><button class="btn sm" id="chpw">Ganti sandi</button><div class="sw"><span>Verifikasi dua langkah</span><input type="checkbox" style="width:auto"></div><b>Perangkat terhubung</b><div class="sw"><span>Chrome · Windows (perangkat ini)</span><span class="mu">Aktif</span></div><div class="sw"><span>Aplikasi Android</span><button class="btn sm dg" data-toast="Perangkat dikeluarkan">Keluarkan</button></div>';
+else if(cur==='Sub-akun')c='<div class="tw"><table><tr><th>Nama</th><th>Peran</th><th>Akses</th></tr><tr><td>Anda</td><td>Pemilik</td><td>Semua menu</td></tr><tr><td>Rizki</td><td>Admin</td><td>Semua kecuali Keuangan</td></tr><tr><td>Tono</td><td>Staf gudang</td><td>Pesanan, Produk</td></tr><tr><td>Lia</td><td>Staf CS</td><td>Chat, Ulasan</td></tr></table></div><button class="btn sm" style="margin-top:10px" data-toast="Undangan sub-akun dikirim">+ Undang sub-akun</button>';
+else c='<label>Unggah KTP</label><input type="file"><label>Unggah NPWP</label><input type="file"><p>Status: '+badge('Terverifikasi')+'</p>';
+return '<div class="card">'+tabs('set',['Profil','Keamanan','Sub-akun','Verifikasi'])+c+'</div>'}
+/* ===== SHELL ===== */
+function loginView(otp){return '<div id="login"><div class="lhero"><div class="logo"><i>T</i>TokoKu Seller Hub</div><h1>Kelola tokomu dari satu tempat.</h1><p>Pantau pesanan, stok, chat, dan pencairan dana tanpa pindah-pindah layar.</p></div><div class="lform"><div class="box">'+(otp?'<h2>Verifikasi perangkat baru</h2><p class="mu">Masukkan kode 6 digit. Untuk simulasi, gunakan 123456.</p><input id="otp" inputmode="numeric" maxlength="6" placeholder="••••••"><div class="err" id="le"></div><button class="btn" id="vo" style="width:100%">Verifikasi</button>':'<h2>Masuk ke Seller Hub</h2><label>Email, username, atau nomor HP</label><input id="u" value="penjual@tokoku.id" autocomplete="username"><label>Kata sandi</label><input id="p" type="password" value="tokoku123" autocomplete="current-password"><label style="font-weight:500"><input type="checkbox" id="sp" style="width:auto"> Tampilkan sandi</label><div class="err" id="le"></div><button class="btn" id="lg" style="width:100%">Masuk</button><p class="mu"><a href="#" id="fp">Lupa sandi?</a> · <a href="#" id="rg2">Daftar sebagai penjual baru</a><br><a href="toko.html">Lihat etalase sebagai pembeli</a></p>')+'</div></div></div>'}
+function shell(pg){var p=PAGES.filter(function(x){return x[0]===pg})[0]||PAGES[0];
+return '<div id="app" class="'+(S.col?'col':'')+(S.open?' open':'')+'"><aside><div class="logo"><i>T</i><span class="lt">TokoKu</span></div>'+PAGES.filter(function(x){return can(x[0])}).map(function(x){return '<a href="#'+x[0]+'" class="'+(x[0]===p[0]?'on':'')+'"><b>'+x[2]+'</b><span class="nt">'+x[1]+'</span></a>'}).join('')+'</aside><div><header><button class="ic" id="tg" aria-label="Lipat menu">☰</button><div class="sp"></div><a class="ic" href="toko.html" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">Lihat toko ↗</a><button class="ic" id="th" aria-label="Ganti tema">'+(document.documentElement.dataset.theme==='dark'?'☀':'☾')+'</button><button class="ic" id="bell" aria-label="Notifikasi">🔔<span class="dot">'+NOTIF.length+'</span></button><button class="ic" id="pf">'+S.role+' ▾</button></header><main><div class="bc">Seller Hub / '+p[1]+'</div><h2>'+p[1]+'</h2>'+V[p[0]]()+'</main></div></div>'}
+function route(){sync();var tok=st('tk_tok');if(!tok){$('#root').innerHTML=loginView(S.otp);bindLogin();return}
+var pg=(location.hash||'#beranda').slice(1);if(!V[pg])pg='beranda';if(!can(pg)){pg='beranda';toast('Peran '+S.role+' tidak punya akses ke menu itu')}S.open=false;$('#root').innerHTML=shell(pg);bindApp()}
+function bindLogin(){var f=function(id,fn){var e=$('#'+id);if(e)e.onclick=fn};
+f('sp',function(){$('#p').type=$('#sp').checked?'text':'password'});
+f('fp',function(e){e.preventDefault();forgotForm()});
+f('rg2',function(e){e.preventDefault();regForm()});
+f('lg',function(){var u=$('#u').value.trim(),p=$('#p').value;if(!u||p.length<8){$('#le').textContent='Isi akun dan kata sandi minimal 8 karakter.';return}if(p!=='tokoku123'){$('#le').textContent='Kata sandi salah. Coba tokoku123.';return}S.otp=true;route()});
+f('vo',function(){if($('#otp').value!=='123456'){$('#le').textContent='Kode salah. Gunakan 123456.';return}S.otp=false;st('tk_tok','jwt-demo');S.role='Pemilik';location.hash='#beranda';route();toast('Selamat datang kembali!')})}
+function bindApp(){var A=$('#app');
+$('#tg').onclick=function(){if(innerWidth<=800){A.classList.toggle('open')}else{S.col=!S.col;A.classList.toggle('col')}};
+$('#th').onclick=function(){var d=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=d;st('tk_theme',d);$('#th').textContent=d==='dark'?'☀':'☾'};
+$('#bell').onclick=function(){modal('<h3>Notifikasi</h3>'+NOTIF.map(function(n){return '<div class="sw">'+n+'</div>'}).join('')+'<button class="btn sm" data-close style="margin-top:10px">Tutup</button>')};
+$('#pf').onclick=function(){var m=document.querySelector('.menu');if(m){m.remove();return}var d=document.createElement('div');d.className='menu';d.innerHTML='<button data-x="pengaturan">Pengaturan toko</button><button data-x="out">Keluar</button><button data-x="all">Keluar dari semua perangkat</button><div class="mu" style="padding:6px 10px">Demo hak akses</div>'+['Pemilik','Admin','Staf gudang','Staf CS'].map(function(r){return '<button data-x="role:'+r+'">'+(r===S.role?'✓ ':'')+r+'</button>'}).join('')+'';d.onclick=function(e){var x=e.target.dataset.x;if(!x)return;if(x.indexOf('role:')===0){S.role=x.slice(5);d.remove();location.hash='#beranda';route();toast('Demo peran: '+S.role);return}
+if(x==='pengaturan'){location.hash='#pengaturan';d.remove();return}st('tk_tok',null);d.remove();toast(x==='all'?'Semua perangkat dikeluarkan':'Anda sudah keluar');route()};document.body.appendChild(d)};
+A.onclick=function(e){var t=e.target,d=t.dataset||{};
+if(d.tab){var k=d.tab.split('|');S.tab[k[0]]=k[1];route()}
+else if(d.range){S.range=+d.range;route()}
+else if(d.toast){toast(d.toast)}
+else if(d.ord!==undefined)ordDetail(+d.ord)
+else if(d.chat){S.chat=d.chat;route()}
+else if(d.reply){modal('<h3>Balas ulasan</h3><textarea rows="3" id="rv" placeholder="Terima kasih atas ulasannya"></textarea><div class="row" style="margin-top:10px"><button class="btn" data-toast="Balasan terkirim" data-close>Kirim</button><button class="btn sec" data-close>Batal</button></div>')}
+else if(d.qr!==undefined){e.preventDefault();$('#cin').value=d.qr}
+else if(t.id==='csend'){var v=$('#cin').value.trim();if(!v){toast('Tulis pesan dulu');return}CHT[S.chat].push({me:1,t:v});route()}
+else if(t.id==='resi')printLabels(ORD.filter(function(o){return o[4]==='Perlu Dikirim'}))
+else if(t.id==='expp')dl('produk.csv',csv([['Nama','Kategori','Harga','Stok','Status']].concat(PRD.map(function(p){return p.slice(0,5)}))))
+else if(t.id==='impp')impForm()
+else if(t.id==='bulk')bulkForm()
+else if(t.id==='ca'){document.querySelectorAll('.pk').forEach(function(c){c.checked=t.checked})}
+else if(t.id==='addp')prodForm()
+else if(t.id==='rxl')dl('penghasilan.csv',csv([['Pesanan','Pembeli','Nilai bersih','Status dana']].concat(incRows())))
+else if(t.id==='rpdf')printWin('Laporan penghasilan','<h2>Laporan penghasilan TokoKu</h2><table border="1" cellpadding="6" style="border-collapse:collapse"><tr><th>Pesanan</th><th>Pembeli</th><th>Nilai bersih</th><th>Status dana</th></tr>'+incRows().map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>'}).join('')+'</tr>'}).join('')+'</table>')
+else if(t.id==='addv')modal('<h3>Buat voucher</h3><label>Kode</label><input placeholder="CONTOH20"><label>Potongan (Rp atau %)</label><input placeholder="10%"><label>Kuota</label><input type="number" value="100"><div class="row" style="margin-top:12px"><button class="btn" data-close data-toast="Voucher dibuat">Simpan</button><button class="btn sec" data-close>Batal</button></div>')
+else if(t.id==='wd')modal('<h3>Tarik dana</h3><p class="mu">Saldo tersedia '+rp(S.saldo)+'</p><input id="wa" type="number" placeholder="Nominal (min. 50.000)"><div class="err" id="we"></div><button class="btn" id="wgo">Ajukan penarikan</button>')
+else if(t.id==='chpw'){var n=$('#np').value;if(n.length<8)$('#npe').textContent='Sandi minimal 8 karakter.';else{$('#npe').textContent='';toast('Sandi diganti')}}};
+var q=$('#q');if(q)q.oninput=function(){S.q=q.value;var p=q.selectionStart;route();var n=$('#q');n.focus();n.setSelectionRange(p,p)};
+var rg=$('#rg');if(rg)rg.onchange=function(){S.range=+rg.value;route()};
+var lb=$('#libur');if(lb)lb.onchange=function(){S.acc.libur=lb.checked;toast(lb.checked?'Mode libur aktif':'Mode libur nonaktif')}}
+document.addEventListener('click',function(e){if(e.target.id==='wgo'){var v=+$('#wa').value,er=$('#we');if(v<50000||v>S.saldo){er.textContent='Nominal harus antara Rp50.000 dan saldo tersedia.';return}S.saldo-=v;document.querySelector('.ov').remove();route();toast('Penarikan '+rp(v)+' diajukan')}});
+function ordDetail(i){var o=ORD[i],act='';
+if(o[4]==='Perlu Dikirim')act='<label>Kurir</label><select><option>JNE Reguler</option><option>J&T Express</option><option>SiCepat</option></select><label>Metode</label><select><option>Dijemput kurir (besok 10.00)</option><option>Antar ke drop point</option></select><button class="btn" id="ship" style="margin-top:12px">Atur pengiriman</button>';
+if(o[4]==='Pengembalian')act='<div class="row" style="margin-top:12px"><button class="btn" id="ap">Setujui refund</button><button class="btn sec" id="rj">Tolak</button><button class="btn sec" id="bd">Ajukan banding</button></div>';
+var m=modal('<h3>'+o[0]+' '+badge(o[4])+'</h3><p><b>'+o[1]+'</b> · '+o[6]+'<br>'+o[2]+'<br>Total '+rp(o[3])+' · Kurir: '+o[5]+'</p>'+act+'<div class="row" style="margin-top:12px"><button class="btn sec sm" id="lb">Cetak label</button><button class="btn sec sm" data-close>Tutup</button></div>');
+var go=function(id,fn){var e=m.querySelector('#'+id);if(e)e.onclick=fn};
+go('ship',function(){o[4]='Dikirim';o[5]='JNE Reguler';m.remove();route();toast('Pengiriman diatur, resi dibuat')});
+go('ap',function(){o[4]='Batal';m.remove();route();toast('Refund disetujui')});
+go('rj',function(){m.remove();toast('Pengembalian ditolak, pembeli diberi tahu')});
+go('bd',function(){m.remove();toast('Banding diajukan ke platform')});
+go('lb',function(){printLabels([o])})}
+var RE_EM=/^\S+@\S+\.\S+$/,RE_HP=/^(\+62|0)8\d{7,11}$/;
+function csv(rows){return rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(',')}).join('\r\n')}
+function dl(n,t){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+t],{type:'text/csv;charset=utf-8'}));a.download=n;document.body.appendChild(a);a.click();a.remove();toast(n+' diunduh')}
+function printWin(t,b){var w=window.open('','_blank');if(!w){toast('Izinkan pop-up browser untuk mencetak');return}w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+t+'</title><style>body{font-family:sans-serif}.l{border:2px solid #000;padding:12px;margin:10px;width:340px;page-break-inside:avoid}</style></head><body>'+b+'</body></html>');w.document.close();setTimeout(function(){w.focus();w.print()},300)}
+function printLabels(L){if(!L.length){toast('Tidak ada pesanan untuk dicetak');return}printWin('Label pengiriman',L.map(function(o){return '<div class="l"><b>TokoKu Official</b> · Sleman<hr><b>Kepada: '+o[1]+'</b><br>'+o[6]+'<br>'+o[2]+'<br>Kurir: '+o[5]+'<br><b>Resi: TK'+o[0].slice(3)+'ID</b></div>'}).join(''))}
+function incRows(){return ORD.filter(function(o){return o[4]!=='Batal'}).map(function(o){return [o[0],o[1],Math.round(o[3]*.9),o[4]==='Selesai'?'Sudah cair':'Belum cair']})}
+function impForm(){var m=modal('<h3>Impor produk dari CSV</h3><p class="mu">Kolom: Nama,Kategori,Harga,Stok. Baris judul kolom boleh disertakan.</p><div class="row"><button class="btn sec sm" id="tpl">Unduh templat</button></div><input type="file" id="cf" accept=".csv,text/csv"><div class="err" id="ce"></div><button class="btn sec sm" data-close style="margin-top:8px">Tutup</button>');
+m.querySelector('#tpl').onclick=function(){dl('templat-produk.csv',csv([['Nama','Kategori','Harga','Stok'],['Contoh Produk','Aksesori',50000,20]]))};
+m.querySelector('#cf').onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var n=0,bad=0;String(r.result).replace(/^\uFEFF/,'').split(/\r?\n/).forEach(function(l,i){if(!l.trim())return;var c=l.split(',').map(function(x){return x.replace(/^"|"$/g,'').trim()}),h=+c[2],k=+c[3];if(!c[0]||isNaN(h)||isNaN(k)||h<100||k<0){if(i>0)bad++;return}PRD.push([esc(c[0]),esc(c[1]||'Lainnya'),h,k,k>0?'Aktif':'Habis',60]);n++});
+if(!n){m.querySelector('#ce').textContent='Tidak ada baris valid. Cek format kolom dan harga minimal Rp100.';return}m.remove();S.tab.prd='Aktif';route();toast(n+' produk diimpor'+(bad?', '+bad+' baris dilewati':''))};r.readAsText(f)}}
+function bulkForm(){var ids=[].slice.call(document.querySelectorAll('.pk:checked')).map(function(c){return +c.dataset.i});if(!ids.length){toast('Pilih produk dulu dengan kotak centang');return}
+var m=modal('<h3>Edit massal ('+ids.length+' produk)</h3><label>Ubah harga (%), contoh -10 atau 15</label><input id="bp" type="number" placeholder="0"><label>Atur stok menjadi (kosongkan bila tidak diubah)</label><input id="bs" type="number" min="0"><div class="err" id="be"></div><div class="row" style="margin-top:8px"><button class="btn" id="bg">Terapkan</button><button class="btn sec" data-close>Batal</button></div>');
+m.querySelector('#bg').onclick=function(){var p=m.querySelector('#bp').value,k=m.querySelector('#bs').value,er=m.querySelector('#be');if(p===''&&k===''){er.textContent='Isi perubahan harga atau stok.';return}if(p!==''&&(+p<=-90||+p>500)){er.textContent='Persentase harus antara -90 dan 500.';return}if(k!==''&&+k<0){er.textContent='Stok tidak boleh negatif.';return}
+ids.forEach(function(i){var x=PRD[i];if(p!=='')x[2]=Math.max(100,Math.round(x[2]*(1+p/100)/100)*100);if(k!==''){x[3]=+k;if(x[4]==='Habis'&&x[3]>0)x[4]='Aktif';else if(x[4]==='Aktif'&&x[3]===0)x[4]='Habis'}});m.remove();route();toast(ids.length+' produk diperbarui')}}
+function forgotForm(){var m=modal('<h3>Lupa sandi</h3><p class="mu">Masukkan email atau nomor HP akunmu.</p><input id="fe" placeholder="penjual@tokoku.id"><div class="err" id="fer"></div><div class="row" style="margin-top:8px"><button class="btn" id="fg">Kirim tautan</button><button class="btn sec" data-close>Batal</button></div>');
+m.querySelector('#fg').onclick=function(){var v=m.querySelector('#fe').value.trim();if(!RE_EM.test(v)&&!RE_HP.test(v)){m.querySelector('#fer').textContent='Isi email atau nomor HP yang valid.';return}m.remove();toast('Tautan atur ulang dikirim (simulasi)')}}
+function regForm(){var m=modal('<h3>Daftar penjual baru</h3><label>Nama toko</label><input id="rt"><label>Email</label><input id="re" type="email"><label>Nomor HP</label><input id="rh" placeholder="08xxxxxxxxxx"><label>Kata sandi</label><input id="rs" type="password" placeholder="Minimal 8 karakter"><div class="err" id="rer"></div><div class="row" style="margin-top:8px"><button class="btn" id="rg3">Daftar</button><button class="btn sec" data-close>Batal</button></div>');
+m.querySelector('#rg3').onclick=function(){var g=function(i){return m.querySelector('#'+i).value.trim()},er=m.querySelector('#rer');if(g('rt').length<3)er.textContent='Nama toko minimal 3 huruf.';else if(!RE_EM.test(g('re')))er.textContent='Email tidak valid.';else if(!RE_HP.test(g('rh')))er.textContent='Nomor HP tidak valid.';else if(g('rs').length<8)er.textContent='Sandi minimal 8 karakter.';else{var em=g('re');m.remove();$('#u').value=em;toast('Akun dibuat (simulasi). Masuk dengan sandi demo tokoku123')}}}
+function prodForm(){var m=modal('<h3>Tambah produk</h3><label>Judul produk</label><input id="pn"><label>Kategori</label><select id="pc"><option>Pakaian</option><option>Tas</option><option>Sepatu</option><option>Aksesori</option><option>Rumah Tangga</option></select><label>Harga (Rp)</label><input id="ph" type="number"><label>Stok</label><input id="ps" type="number" value="10"><label>Foto & video</label><input type="file" multiple><div class="err" id="pe"></div><div class="row" style="margin-top:8px"><button class="btn" id="psv">Simpan produk</button><button class="btn sec" data-close>Batal</button></div>');
+m.querySelector('#psv').onclick=function(){var n=m.querySelector('#pn').value.trim(),h=+m.querySelector('#ph').value;if(n.length<5||h<100){m.querySelector('#pe').textContent='Judul minimal 5 huruf dan harga minimal Rp100.';return}PRD.push([esc(n),m.querySelector('#pc').value,h,+m.querySelector('#ps').value,'Aktif',60]);S.tab.prd='Aktif';m.remove();route();toast('Produk ditambahkan')}}
+window.addEventListener('hashchange',route);
+window.addEventListener('storage',function(e){if(e.key==='tk_inbox'&&e.newValue&&st('tk_tok')){route();toast('Pesanan baru dari pembeli masuk')}});
+route();
+</script>
+</body>
+</html>

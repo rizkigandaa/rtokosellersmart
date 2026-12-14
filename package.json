@@ -1,0 +1,7 @@
+{
+  "name": "tokoku-seller-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Prototipe dashboard Seller Center TokoKu (statis, tanpa build)",
+  "scripts": { "dev": "npx serve ." }
+}
